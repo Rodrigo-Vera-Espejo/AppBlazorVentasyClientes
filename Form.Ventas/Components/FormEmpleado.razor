@@ -1,0 +1,137 @@
+﻿@inject NavigationManager navigatorManager
+@inject EmpleadoService empleadoService
+@inject CiudadService ciudadService
+@inject JefeService jefeService
+
+<h3>@Titulo</h3>
+<EditForm Model="@oEmpleadoFormCLS" OnValidSubmit="@guardar">
+    <DataAnnotationsValidator />
+
+    <!-- Campo de Num_Empl -->
+    <div class="mt-3">
+        <label>Num. Empleado</label>
+        <InputNumber readonly class="form-control" @bind-Value="oEmpleadoFormCLS.Num_Empl" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Num_Empl)" />
+    </div>
+
+    <!-- Campo de Nombre -->
+    <div class="mt-3">
+        <label>Nombre</label>
+        <InputText class="form-control" @bind-Value="oEmpleadoFormCLS.Nombre" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Nombre)" />
+    </div>
+
+    <!-- Campo de Cargo -->
+    <div class="mt-3">
+        <label>Cargo</label>
+        <InputText class="form-control" @bind-Value="oEmpleadoFormCLS.Cargo" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Cargo)" />
+    </div>
+
+    <!-- Campo de Edad -->
+    <div class="mt-3">
+        <label>Edad</label>
+        <InputNumber class="form-control" @bind-Value="oEmpleadoFormCLS.Edad" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Edad)" />
+    </div>
+
+    <!-- Campo de Fecha de Contrato -->
+    <div class="mt-3">
+        <label>Fecha de Contrato</label>
+        <InputDate class="form-control" @bind-Value="oEmpleadoFormCLS.Fecha_Contra" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Fecha_Contra)" />
+    </div>
+
+    <!-- Campo de Cuota -->
+    <div class="mt-3">
+        <label>Cuota</label>
+        <InputNumber class="form-control" @bind-Value="oEmpleadoFormCLS.Cuota" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Cuota)" />
+    </div>
+
+    <!-- Campo de Ventas -->
+    <div class="mt-3">
+        <label>Ventas</label>
+        <InputNumber class="form-control" @bind-Value="oEmpleadoFormCLS.Ventas" />
+        <ValidationMessage For="(() => oEmpleadoFormCLS.Ventas)" />
+    </div>
+
+    <!-- Campo de Ciudad -->
+    <div class="mt-3">
+        <label>Ciudad</label>
+        <InputSelect class="form-control" @bind-Value="oEmpleadoFormCLS.idCiudad">
+            <option value="0">--Seleccione--</option>
+            @foreach(var item in listaCiudad)
+            {
+                <option value="@item.idCiudad">@item.nombreCiudad</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="(()=>oEmpleadoFormCLS.idCiudad)"/>
+    </div>
+
+    <!-- Campo de JEfe -->
+    <div class="mt-3">
+        <label>Jefe o Director</label>
+        <InputSelect class="form-control" @bind-Value="oEmpleadoFormCLS.idJefe">
+            <option value="0">--Seleccione--</option>
+            @foreach (var item in listaJefe)
+            {
+                <option value="@item.idJefe">@item.nombreJefe</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="(() => oEmpleadoFormCLS.idJefe)" />
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <button class="btn btn-danger"  @onclick="@regresar" >Regresar</button>
+    </div>
+</EditForm>
+
+@code {
+    // Clase para el formulario
+    public EmpleadoFormCLS oEmpleadoFormCLS { get; set; } = new EmpleadoFormCLS();
+
+    [Parameter]
+    public int numEmpl { get; set; }
+    public string Titulo { get; set; } = "";
+
+
+    public List<CiudadesCLS> listaCiudad { get; set; } = new List<CiudadesCLS>();
+
+    public List<JefesCLS> listaJefe { get; set; } = new List<JefesCLS>();
+
+    protected override Task OnInitializedAsync()
+    {
+        listaCiudad = ciudadService.listarCiudades();
+
+        listaJefe = jefeService.listarJefes();
+
+        if (numEmpl == 0) Titulo = "Agregar empleado";
+        else
+        {
+            Titulo = "Editar empleado";
+            oEmpleadoFormCLS = empleadoService.recuperarEmpleado(numEmpl);
+        }
+        return base.OnInitializedAsync();
+    }
+    private void guardar()
+    {
+        if(Titulo == "Agregar empleado")
+        {
+            empleadoService.guardarEmpleado(oEmpleadoFormCLS);
+            navigatorManager.NavigateTo("empleado");
+        }
+        else if (Titulo.Equals("Editar empleado", StringComparison.OrdinalIgnoreCase))
+        {
+            empleadoService.editarEmpleado(oEmpleadoFormCLS);
+            navigatorManager.NavigateTo("empleado");
+        }
+
+    }
+    private void regresar()
+    {
+        navigatorManager.NavigateTo("empleado");
+    }
+}

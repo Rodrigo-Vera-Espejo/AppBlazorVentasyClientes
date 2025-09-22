@@ -1,0 +1,8 @@
+﻿@page "/formCliente/edit/{codigoCliente}"
+
+<FormCliente codigoCliente="int.Parse(codigoCliente)" />
+
+@code {
+    [Parameter]
+    public string? codigoCliente { set; get; } = null!;
+}

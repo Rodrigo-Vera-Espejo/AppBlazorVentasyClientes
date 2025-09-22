@@ -1,0 +1,8 @@
+﻿@page "/formEmpleado/edit/{num_empleado}"
+
+<FormEmpleado numEmpl="int.Parse(num_empleado)"/>
+
+@code {
+    [Parameter]
+    public string? num_empleado { set; get; } = null!;
+}

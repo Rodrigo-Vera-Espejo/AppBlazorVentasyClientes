@@ -1,0 +1,112 @@
+﻿@page "/empleado"
+@inject NavigationManager navigationManager
+@inject EmpleadoService empleadoService
+
+
+<button @onclick="nuevo" class="btn btn-primary">Nuevo</button>
+
+<div class="input-group mt-3 mb-3">
+    <input type="text" class="form-control" placeholder="Ingrese titulo del libro"
+    @bind-value="nombre"
+    @bind-value:event="oninput">
+    <button class="btn btn-outline-dark" @onclick="buscar" type="button">Buscar</button>
+    <button class="btn btn-outline-danger" @onclick="limpiar" type="button">Limpiar</button>
+</div>
+@if (lista != null && lista.Count != 0)
+{
+
+    <table class="table table-striped table-bordered table-hover table-sm text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>N°</th>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Edad</th>
+                <th>Fecha de Contrato</th>
+                <th>Cuota</th>
+                <th>Ventas</th>
+                <th>Ciudad</th>
+                <th>Jefe o Director</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in lista)
+            {
+                <tr>
+                    <td>@item.Num_Empl</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Cargo</td>
+                    <td>@item.Edad</td>
+                    <td>@item.Fecha_Contra</td>
+                    <td>@item.Cuota</td>
+                    <td>@item.Ventas</td>
+                    <td>@item.nombreCiudad</td>
+                    <td>@item.nombreJefe</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" @onclick="(() => recuperarEmpleado(item.Num_Empl))">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen-fill" viewBox="0 0 16 16">
+                                <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001" />
+                            </svg>
+                        </button>
+                        <button class="btn btn-danger btn-sm" @onclick="(() => eliminarEmpleado(item.Num_Empl))">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+@code {
+    public string nombre { get; set; } = string.Empty;
+
+    private async Task buscar()
+    {
+        await empleadoService.notificarBusqueda(nombre);
+    }
+
+    private async Task limpiar()
+    {
+        nombre = string.Empty;
+        await empleadoService.notificarBusqueda(nombre);
+    }
+
+    private void nuevo()
+    {
+        navigationManager.NavigateTo("/formempleado");
+    }
+
+    public List<EmpleadoListCLS> lista { get; set; } = new List<EmpleadoListCLS>();
+
+    protected override Task OnInitializedAsync()
+    {
+        empleadoService.OnSearch += filtrar;
+
+        listarEmpleados();
+        return base.OnInitializedAsync();
+    }
+    private Task filtrar(string nombre)
+    {
+        lista = empleadoService.filtrarEmpleados(nombre);
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    private void listarEmpleados()
+    {
+        lista = empleadoService.listarEmpleados();
+    }
+    private void recuperarEmpleado(int numEmpl)
+    {
+        navigationManager.NavigateTo("/formEmpleado/edit/" + numEmpl);
+    }
+    private void eliminarEmpleado(int numEmpl)
+    {
+        empleadoService.eliminarEmpleado(numEmpl);
+        listarEmpleados();
+    }
+}
