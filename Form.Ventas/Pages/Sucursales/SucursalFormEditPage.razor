@@ -1,0 +1,8 @@
+﻿@page "/formsucursal/edit/{codSucursal}"
+
+<FormSucursal codigoSucursal="int.Parse(codSucursal)"/>
+
+@code {
+    [Parameter]
+    public string? codSucursal { get; set; }
+}

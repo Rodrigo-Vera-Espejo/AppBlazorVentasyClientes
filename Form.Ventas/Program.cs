@@ -1,6 +1,7 @@
 using Form.Ventas;
 using Form.Ventas.Services;
 using Form.Ventas.Services.ServicesCliente;
+using Form.Ventas.Services.ServicesSucursal;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
@@ -17,6 +18,8 @@ builder.Services.AddScoped<JefeService>();
 
 builder.Services.AddScoped<ClienteService>();
 builder.Services.AddScoped<RepresentanteService>();
+
+builder.Services.AddScoped<SucursalService>();
 
 
 

@@ -11,8 +11,8 @@ namespace Form.Ventas.Services.ServicesCliente
         {
             representantesServise = _representantesServise;
             lista = new List<ClienteCLS>();
-            lista.Add(new ClienteCLS { CodigoCliente = 1, NombreCliente = "Cliente A", NombreRepresentante = "Rodrigo",LimiteCreditos = 120 });
-            lista.Add(new ClienteCLS { CodigoCliente = 2, NombreCliente = "Cliente B", NombreRepresentante = "Boris", LimiteCreditos = 100 });
+            lista.Add(new ClienteCLS { CodigoCliente = 1, NombreCliente = "Pedro", NombreRepresentante = "Rodrigo",LimiteCreditos = 120 });
+            lista.Add(new ClienteCLS { CodigoCliente = 2, NombreCliente = "Adrian", NombreRepresentante = "Boris", LimiteCreditos = 100 });
         }
 
         public List<ClienteCLS> listarClientes()

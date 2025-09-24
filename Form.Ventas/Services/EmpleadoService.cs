@@ -16,7 +16,7 @@ namespace Form.Ventas.Services
             lista.Add(new EmpleadoListCLS { Num_Empl = 2, Nombre = "Pedro", Cargo = "Administrador", Cuota = 2000, Edad = 25, Fecha_Contra = DateOnly.MinValue, Ventas = 50, nombreCiudad = "Cochabamba", nombreJefe = "Boris" });
         }
 
-        public List<EmpleadoListCLS> listarEmpleados()
+        public List<EmpleadoListCLS>    listarEmpleados()
         {
             return lista;
         }

@@ -6,7 +6,7 @@
 <button @onclick="nuevo" class="btn btn-primary">Nuevo</button>
 
 <div class="input-group mt-3 mb-3">
-    <input type="text" class="form-control" placeholder="Ingrese titulo del libro"
+    <input type="text" class="form-control" placeholder="Ingrese datos del empleado"
     @bind-value="nombre"
     @bind-value:event="oninput">
     <button class="btn btn-outline-dark" @onclick="buscar" type="button">Buscar</button>
@@ -16,7 +16,7 @@
 {
 
     <table class="table table-striped table-bordered table-hover table-sm text-center align-middle">
-        <thead class="table-dark">
+        <thead>
             <tr>
                 <th>N°</th>
                 <th>Nombre</th>
@@ -27,7 +27,7 @@
                 <th>Ventas</th>
                 <th>Ciudad</th>
                 <th>Jefe o Director</th>
-                <th>Acciones</th>
+                <th>Operaciones</th>
             </tr>
         </thead>
         <tbody>
